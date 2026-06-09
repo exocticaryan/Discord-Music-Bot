@@ -1,0 +1,16 @@
+{
+    "SHELL-F052-13B2-35AE": {
+        "days": 30,
+        "claimed": true,
+        "claimed_by": 1422239884562661438,
+        "claimed_at": 1780078646.6911492,
+        "claimed_guild": 1509714274308587641
+    },
+    "SHELL-5052-0E4F-2AD8": {
+        "days": 30,
+        "claimed": false,
+        "claimed_by": null,
+        "claimed_at": null,
+        "claimed_guild": null
+    }
+}

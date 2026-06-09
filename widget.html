@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shell-bot Promo Card</title>
+    <!-- Modern Premium Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0e15;
+            --accent-cyan: #00f2fe;
+            --accent-purple: #4facfe;
+            --accent-pink: #f857a6;
+            --glass-bg: rgba(18, 20, 32, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f5f6fa;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow in the background */
+        .ambient-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.15) 0%, rgba(0, 242, 254, 0.05) 50%, transparent 100%);
+            top: 20%;
+            left: 30%;
+            z-index: 1;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Card Container */
+        .promo-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            z-index: 2;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            position: relative;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0, 242, 254, 0.12), 0 0 40px rgba(79, 172, 254, 0.05);
+            border-color: rgba(0, 242, 254, 0.25);
+        }
+
+        /* Cover Image Header */
+        .card-header {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .promo-card:hover .card-header img {
+            transform: scale(1.05);
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to top, var(--glass-bg) 0%, transparent 100%);
+        }
+
+        /* Bot Badges */
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(13, 14, 21, 0.85);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            color: var(--accent-cyan);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Content Body */
+        .card-body {
+            padding: 30px 24px;
+        }
+
+        .bot-identity {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .bot-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.25);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--bg-color);
+        }
+
+        .bot-name-wrap h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #a5b1c2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bot-name-wrap p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .bot-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #d1d8e0;
+            margin-bottom: 24px;
+        }
+
+        /* Dynamic Visual Equalizer Animation */
+        .waveform-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 32px;
+            gap: 4px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            padding: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .wave-bar {
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to top, var(--accent-purple), var(--accent-cyan));
+            border-radius: 3px;
+            animation: bounce 0.8s ease-in-out infinite alternate;
+        }
+
+        /* Different animation delays to make it look beat-synced */
+        .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 30%; }
+        .wave-bar:nth-child(2) { animation-delay: 0.4s; height: 70%; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 50%; }
+        .wave-bar:nth-child(4) { animation-delay: 0.6s; height: 90%; }
+        .wave-bar:nth-child(5) { animation-delay: 0.3s; height: 40%; }
+        .wave-bar:nth-child(6) { animation-delay: 0.5s; height: 80%; }
+        .wave-bar:nth-child(7) { animation-delay: 0.1s; height: 60%; }
+        .wave-bar:nth-child(8) { animation-delay: 0.4s; height: 45%; }
+        .wave-bar:nth-child(9) { animation-delay: 0.7s; height: 95%; }
+
+        @keyframes bounce {
+            0% { transform: scaleY(0.2); }
+            100% { transform: scaleY(1.0); }
+        }
+
+        /* Features List */
+        .features-list {
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: #d1d8e0;
+        }
+
+        .feature-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 242, 254, 0.1);
+            color: var(--accent-cyan);
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Glowing Invite Button */
+        .invite-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-cyan) 100%);
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            color: var(--bg-color);
+            font-size: 1rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+            transition: all 0.3s ease;
+            text-align: center;
+            gap: 8px;
+        }
+
+        .invite-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 242, 254, 0.35);
+            background: linear-gradient(135deg, var(--accent-purple) 10%, var(--accent-cyan) 90%);
+        }
+
+        .invite-btn:active {
+            transform: translateY(1px);
+        }
+
+        .invite-btn svg {
+            fill: var(--bg-color);
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <div class="promo-card">
+        <!-- Replace cover source with your custom-generated rich presence asset or web image link -->
+        <div class="card-header">
+            <span class="badge">🚀 HIGH FIDELITY</span>
+            <img src="shell_bot_cover_1780028942432.png" alt="Shell-bot Artwork">
+        </div>
+
+        <div class="card-body">
+            <div class="bot-identity">
+                <div class="bot-avatar">S</div>
+                <div class="bot-name-wrap">
+                    <h2>Shell-bot</h2>
+                    <p>Private Music Streamer</p>
+                </div>
+            </div>
+
+            <p class="bot-desc">
+                An elite high-fidelity Discord music bot featuring zero-latency search caching, related song autoplay, and a sleek interactive control panel. Built on a dedicated direct FFmpeg processing pipeline.
+            </p>
+
+            <!-- Dynamic Beat-Synced Visualizer Widget -->
+            <div class="waveform-visualizer">
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+                <div class="wave-bar"></div>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Sub-0.2s flat-search metadata caching</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Interactive 6-button overlay controller</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>Tactile dynamic Bass Boost curves</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">✓</span>
+                    <span>128kbps AAC Direct PCM audio streaming</span>
+                </div>
+            </div>
+
+            <!-- INSERT YOUR DISCORD BOT INVITE LINK IN href -->
+            <a href="https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=8&scope=bot" class="invite-btn" target="_blank">
+                <!-- Discord Icon SVG -->
+                <svg viewBox="0 0 127.14 96.36">
+                    <path d="M107.7,8.07A105.15,105.15,0,0,0,77.26,0a77.19,77.19,0,0,0-3.3,6.83A96.67,96.67,0,0,0,53.22,6.83,77.19,77.19,0,0,0,49.88,0,105.15,105.15,0,0,0,19.44,8.07C3.66,31.58-1.86,54.65,1,77.53A105.73,105.73,0,0,0,32,96.36a77.7,77.7,0,0,0,6.63-10.85,68.43,68.43,0,0,1-10.42-5c.87-.64,1.71-1.32,2.51-2a75.39,75.39,0,0,0,72.76,0c.8,0.7,1.64,1.38,2.51,2a68.43,68.43,0,0,1-10.42,5A77.7,77.7,0,0,0,95.14,86.36a105.73,105.73,0,0,0,31.06-18.83C129,54.65,123.5,31.58,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53S36.18,40.36,42.45,40.36,53.9,46,53.9,53,48.72,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.24,60,73.24,53S78.41,40.36,84.69,40.36,96.14,46,96.14,53,91,65.69,84.69,65.69Z"/>
+                </svg>
+                Invite Shell-bot to Server
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
